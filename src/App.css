@@ -2,35 +2,43 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  font-family: 'SF Pro Display', Arial, sans-serif;
 }
 
 body {
-  background: #111;
+  background: #1c1c1c;
   display: flex;
   justify-content: center;
   align-items: center;
   height: 100vh;
-  font-family: Arial, sans-serif;
 }
+
+/* Calculator */
 
 .calculator {
   width: 360px;
   background: #000;
-  border-radius: 35px;
   padding: 20px;
+  border-radius: 35px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
 }
 
-.calculator input {
+/* Display */
+
+.display {
   width: 100%;
-  height: 90px;
-  background: #000;
-  color: #fff;
+  height: 100px;
+  background: transparent;
   border: none;
   outline: none;
-  font-size: 55px;
+  color: white;
   text-align: right;
+  font-size: 60px;
+  padding: 10px;
   margin-bottom: 20px;
 }
+
+/* Buttons Grid */
 
 .keys {
   display: grid;
@@ -38,37 +46,91 @@ body {
   gap: 15px;
 }
 
-.keys button {
+/* All Buttons */
+
+button {
   width: 70px;
   height: 70px;
   border: none;
   border-radius: 50%;
-  background: #505050;
-  color: white;
-  font-size: 28px;
+  font-size: 30px;
   cursor: pointer;
+  color: white;
+  background: #505050;
+  transition: all 0.15s ease;
 }
 
-.operator {
-  background: #ff9500 !important;
+/* Hover */
+
+button:hover {
+  filter: brightness(110%);
 }
+
+/* Click Animation */
+
+button:active {
+  background: #3b3b3b;
+  transform: scale(0.93);
+}
+
+/* Orange Buttons */
+
+.operator {
+  background: #ff9f0a;
+}
+
+.operator:hover {
+  filter: brightness(110%);
+}
+
+.operator:active {
+  background: #d88400;
+}
+
+/* Top Gray Buttons */
+
+.function {
+  background: #d4d4d2;
+  color: black;
+}
+
+.function:hover {
+  filter: brightness(95%);
+}
+
+.function:active {
+  background: #bdbdbd;
+}
+
+/* Zero Button */
 
 .zero {
   grid-column: span 2;
-  width: 155px !important;
-  border-radius: 40px !important;
+  width: 155px;
+  border-radius: 40px;
   text-align: left;
   padding-left: 28px;
 }
-.display {
-  width: 100%;
-  height: 110px;
-  border: none;
-  outline: none;
-  background: black;
-  color: white;
-  text-align: right;
-  font-size: 60px;
-  padding-right: 15px;
-  margin-bottom: 20px;
+
+/* Responsive */
+
+@media (max-width: 420px) {
+  .calculator {
+    width: 95%;
+    padding: 15px;
+  }
+
+  button {
+    width: 65px;
+    height: 65px;
+    font-size: 28px;
+  }
+
+  .zero {
+    width: 145px;
+  }
+
+  .display {
+    font-size: 50px;
+  }
 }
